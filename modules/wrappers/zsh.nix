@@ -53,7 +53,7 @@ in
     starship.enable = lib.mkEnableOption "the Starship prompt";
     starship.package = lib.mkOption {
       type = lib.types.package;
-      default = if pkgs.nixbits.starship.meta.available then pkgs.nixbits.starship else pkgs.starship;
+      default = pkgs.nixbits.starship;
       description = "Starship package used to initialize and render the prompt.";
     };
     terminfoKeyBindings.enable = lib.mkEnableOption "zsh key bindings from terminal capabilities";

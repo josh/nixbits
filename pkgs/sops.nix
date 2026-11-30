@@ -68,13 +68,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         sops --help
         touch $out
       '';
-    }
-    // (lib.attrsets.optionalAttrs (lib.strings.versionAtLeast age.version "1.3.0") {
+
       tag-encrypt = runCommand "test-tag-encrypt" { nativeBuildInputs = [ sops ]; } ''
         sops encrypt --age age1tag1qwe0kafsjrar4txm6heqnhpfuggzr0gvznz7fvygxrlq90u5mq2pysxtw6h ${dataFile}
         touch $out
       '';
-    })
+    }
     // (lib.attrsets.optionalAttrs tpmSupport {
       tpm-encrypt = runCommand "test-tpm-encrypt" { nativeBuildInputs = [ sops ]; } ''
         sops encrypt --age age1tpm1qg86fn5esp30u9h6jy6zvu9gcsvnac09vn8jzjxt8s3qtlcv5h2x287wm36 ${dataFile}

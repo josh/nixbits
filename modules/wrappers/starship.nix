@@ -46,7 +46,6 @@ in
       JJ_CONFIG = jjConfiguration.env.JJ_CONFIG.data;
       GIT_CONFIG_GLOBAL = jjConfiguration.env.GIT_CONFIG_GLOBAL.data;
     };
-    drv.meta.broken = lib.versionOlder config.package.version "1.27.0";
 
     settings = {
       format = lib.mkDefault "$all";

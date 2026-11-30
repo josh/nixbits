@@ -10,7 +10,6 @@
 let
   inherit (nixbits) direnv;
 
-  # neorex needs Zig 0.17, which stable nixpkgs lacks
   rexEditor = if nixbits.neorex.meta.available then nixbits.neorex else nixbits.neovim;
 
   availableThemes = {

@@ -6,16 +6,13 @@
   bash,
   neovim,
   shellcheck-minimal,
-  starship,
   nur,
   nixbits,
 }:
 let
   inherit (nixbits) direnv;
-  starshipPackage = if nixbits.starship.meta.available then nixbits.starship else starship;
   inherit (nur.repos.josh) iterm2-shell-integration;
 
-  # neorex needs Zig 0.17, which stable nixpkgs lacks
   rexEditor = if nixbits.neorex.meta.available then nixbits.neorex else nixbits.neovim;
 
   path = symlinkJoin {
@@ -36,7 +33,7 @@ let
   starship-init =
     runCommand "starship-init.bash"
       {
-        nativeBuildInputs = [ starshipPackage ];
+        nativeBuildInputs = [ nixbits.starship ];
       }
       ''
         starship init bash --print-full-init >$out
