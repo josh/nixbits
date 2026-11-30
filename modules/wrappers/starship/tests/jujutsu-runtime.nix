@@ -34,6 +34,7 @@ let
           configFile.path = jjConfig;
         }
       ];
+      settings.command_timeout = 10000;
     }
   ];
 in
