@@ -7,7 +7,6 @@ _: [
       colorscheme = "tokyonight-day";
       background = "light";
     };
-    fish = "tokyonight_day";
     fzf = null;
   }
   {
@@ -18,7 +17,6 @@ _: [
       colorscheme = "tokyonight-moon";
       background = "dark";
     };
-    fish = "tokyonight_moon";
     fzf = null;
   }
   {
@@ -29,7 +27,6 @@ _: [
       colorscheme = "tokyonight-storm";
       background = "dark";
     };
-    fish = "tokyonight_storm";
     fzf = null;
   }
   {
@@ -40,7 +37,6 @@ _: [
       colorscheme = "tokyonight-night";
       background = "dark";
     };
-    fish = "tokyonight_night";
     fzf = null;
   }
   {
@@ -51,7 +47,6 @@ _: [
       colorscheme = "catppuccin-frappe";
       background = "dark";
     };
-    fish = null;
     fzf = null;
   }
   {
@@ -62,7 +57,6 @@ _: [
       colorscheme = "catppuccin-latte";
       background = "light";
     };
-    fish = null;
     fzf = null;
   }
   {
@@ -73,7 +67,6 @@ _: [
       colorscheme = "catppuccin-macchiato";
       background = "dark";
     };
-    fish = null;
     fzf = null;
   }
   {
@@ -84,7 +77,6 @@ _: [
       colorscheme = "catppuccin-mocha";
       background = "dark";
     };
-    fish = "catppuccin_mocha";
     fzf = null;
   }
   {
@@ -95,7 +87,6 @@ _: [
       colorscheme = "rose-pine-moon";
       background = "dark";
     };
-    fish = null;
     fzf = null;
   }
   {
@@ -106,7 +97,6 @@ _: [
       colorscheme = "rose-pine-dawn";
       background = "light";
     };
-    fish = null;
     fzf = null;
   }
   {
@@ -117,7 +107,6 @@ _: [
       colorscheme = "rose-pine-main";
       background = "dark";
     };
-    fish = null;
     fzf = null;
   }
   {
@@ -128,7 +117,6 @@ _: [
       colorscheme = "default";
       background = "light";
     };
-    fish = null;
     fzf = "base16";
   }
   {
@@ -139,7 +127,6 @@ _: [
       colorscheme = "default";
       background = "dark";
     };
-    fish = null;
     fzf = "base16";
   }
 ]

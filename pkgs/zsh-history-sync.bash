@@ -11,4 +11,4 @@ histutils \
 	--tail 50000 \
 	--output "$LOCAL_HISTFILE" \
 	--output "$CLOUD_HISTFILE" \
-	"$LOCAL_HISTFILE" "$CLOUD_HISTFILES"/*.{zsh-history,fish-history}
+	"$LOCAL_HISTFILE" "$CLOUD_HISTFILES"/*.zsh-history

@@ -3,7 +3,6 @@
   stdenvNoCC,
   runCommand,
   bash,
-  fish,
   zsh,
   nixbits,
 }:
@@ -19,18 +18,13 @@ stdenvNoCC.mkDerivation {
     _rex "$@"
   '';
 
-  fishCompletion = ''
-    command -q rex; and rex completion fish | source
-  '';
-
   bashCompletion = ''
     command -v rex >/dev/null && eval "$(rex completion bash)"
   '';
 
   buildCommand = ''
-    mkdir -p $out/share/zsh/site-functions $out/share/fish/vendor_completions.d $out/share/bash-completion/completions
+    mkdir -p $out/share/zsh/site-functions $out/share/bash-completion/completions
     echo -n "$zshCompletion" >$out/share/zsh/site-functions/_rex
-    echo -n "$fishCompletion" >$out/share/fish/vendor_completions.d/rex.fish
     echo -n "$bashCompletion" >$out/share/bash-completion/completions/rex
   '';
 
@@ -40,14 +34,12 @@ stdenvNoCC.mkDerivation {
         {
           nativeBuildInputs = [
             bash
-            fish
             zsh
           ];
         }
         ''
           share="${nixbits.rex-completions}/share"
           zsh -n "$share/zsh/site-functions/_rex"
-          fish --no-execute "$share/fish/vendor_completions.d/rex.fish"
           bash -n "$share/bash-completion/completions/rex"
           touch $out
         '';
