@@ -8,11 +8,8 @@
   nixbits,
   interactiveShell ? "${nixbits.zsh}/bin/zsh",
   theme ? null,
-  enableTmux ? true,
 }:
 let
-  tmuxConfig = nixbits.alacritty-tmux-config.override { inherit interactiveShell theme; };
-
   catppuccin-frappe = catppuccin.override { variant = "frappe"; };
   catppuccin-latte = catppuccin.override { variant = "latte"; };
   catppuccin-macchiato = catppuccin.override { variant = "macchiato"; };
@@ -48,8 +45,7 @@ let
   ++ (lib.lists.optional stdenvNoCC.hostPlatform.isDarwin (
     writers.writeTOML "alacritty-macos.toml" macosConfig
   ))
-  ++ (lib.lists.optional (theme != null) themeImport)
-  ++ (lib.lists.optional enableTmux tmuxConfig);
+  ++ (lib.lists.optional (theme != null) themeImport);
 
   config = {
     general = {

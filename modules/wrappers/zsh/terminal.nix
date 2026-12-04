@@ -106,7 +106,7 @@ in
       lib.mkOrder 1600 ''
         if [[ -n $ITERM_SESSION_ID ]]; then
           path=(${iterm}/bin $path)
-          ITERM_ENABLE_SHELL_INTEGRATION_WITH_TMUX=1 source ${iterm}/share/iterm2-shell-integration/iterm2_shell_integration.zsh
+          source ${iterm}/share/iterm2-shell-integration/iterm2_shell_integration.zsh
         fi
       ''
     ))

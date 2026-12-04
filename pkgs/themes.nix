@@ -8,7 +8,6 @@ _: [
       background = "light";
     };
     fish = "tokyonight_day";
-    tmux = "tokyonight_day";
     fzf = null;
   }
   {
@@ -20,7 +19,6 @@ _: [
       background = "dark";
     };
     fish = "tokyonight_moon";
-    tmux = "tokyonight_moon";
     fzf = null;
   }
   {
@@ -32,7 +30,6 @@ _: [
       background = "dark";
     };
     fish = "tokyonight_storm";
-    tmux = "tokyonight_storm";
     fzf = null;
   }
   {
@@ -44,7 +41,6 @@ _: [
       background = "dark";
     };
     fish = "tokyonight_night";
-    tmux = "tokyonight_night";
     fzf = null;
   }
   {
@@ -56,7 +52,6 @@ _: [
       background = "dark";
     };
     fish = null;
-    tmux = "catppuccin_frappe";
     fzf = null;
   }
   {
@@ -68,7 +63,6 @@ _: [
       background = "light";
     };
     fish = null;
-    tmux = "catppuccin_latte";
     fzf = null;
   }
   {
@@ -80,7 +74,6 @@ _: [
       background = "dark";
     };
     fish = null;
-    tmux = "catppuccin_macchiato";
     fzf = null;
   }
   {
@@ -92,7 +85,6 @@ _: [
       background = "dark";
     };
     fish = "catppuccin_mocha";
-    tmux = "catppuccin_mocha";
     fzf = null;
   }
   {
@@ -104,7 +96,6 @@ _: [
       background = "dark";
     };
     fish = null;
-    tmux = "rosepine_moon";
     fzf = null;
   }
   {
@@ -116,7 +107,6 @@ _: [
       background = "light";
     };
     fish = null;
-    tmux = "rosepine_dawn";
     fzf = null;
   }
   {
@@ -128,7 +118,6 @@ _: [
       background = "dark";
     };
     fish = null;
-    tmux = "rosepine";
     fzf = null;
   }
   {
@@ -140,7 +129,6 @@ _: [
       background = "light";
     };
     fish = null;
-    tmux = null;
     fzf = "base16";
   }
   {
@@ -152,7 +140,6 @@ _: [
       background = "dark";
     };
     fish = null;
-    tmux = null;
     fzf = "base16";
   }
 ]

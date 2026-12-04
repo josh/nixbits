@@ -17,8 +17,7 @@ let
   fzfInit = pkgs.runCommand "fzf-init.zsh" { nativeBuildInputs = [ pkgs.nixbits.fzf ]; } ''
     fzf --zsh >out
     substitute out "$out" \
-      --replace-fail 'echo "fzf"' 'echo "${pkgs.nixbits.fzf}/bin/fzf"' \
-      --replace-fail 'echo "fzf-tmux ' 'echo "${pkgs.nixbits.fzf}/bin/fzf-tmux '
+      --replace-fail 'echo "fzf"' 'echo "${pkgs.nixbits.fzf}/bin/fzf"'
   '';
   starshipInit =
     pkgs.runCommand "starship-init.zsh" { nativeBuildInputs = [ config.starship.package ]; }

@@ -49,9 +49,6 @@ report() {
 		pairs+=":msg=$(printf '%s' "$2" | tr -d '\000-\037\177' | base64 | tr -d '\n')"
 	fi
 	local sequence=$'\e]7501;'"$pairs"$'\e\\'
-	if [ -n "${TMUX:-}" ]; then
-		sequence=$'\ePtmux;'"${sequence//$'\e'/$'\e\e'}"$'\e\\'
-	fi
 	if [ "$enabled" = true ]; then
 		printf '%s' "$sequence" >>"$tty"
 	fi

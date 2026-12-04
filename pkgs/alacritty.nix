@@ -7,11 +7,10 @@
   nixbits,
   theme ? "tokyonight_moon",
   interactiveShell ? "${nixbits.zsh}/bin/zsh",
-  enableTmux ? true,
 }:
 let
   alacrittyConfig = nixbits.alacritty-config.override {
-    inherit interactiveShell theme enableTmux;
+    inherit interactiveShell theme;
   };
 in
 stdenvNoCC.mkDerivation {
