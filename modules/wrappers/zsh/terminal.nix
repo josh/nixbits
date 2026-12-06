@@ -93,9 +93,19 @@ in
       lib.mkOrder 1600 ''
         if [[ -d "$HOME/Library/Mobile Documents/com~apple~CloudDocs/Terminal/history" ]]; then
           __sync_history() {
-            echo "...syncing history"
-            ${lib.getExe nixbits.zsh-session-prune}
-            ${lib.getExe nixbits.zsh-history-sync}
+            # Concurrent exits would otherwise rewrite the same history files at once.
+            # Not ~/.zsh_history.lock: APFS is case-insensitive and zsh uses ~/.zsh_history.LOCK.
+            local lock="$HOME/.zsh_history_sync.lock" fd
+            zmodload zsh/system || return
+            : >>| "$lock" || return
+            if zsystem flock -t 30 -f fd "$lock"; then
+              echo "...syncing history"
+              ${lib.getExe nixbits.zsh-session-prune}
+              ${lib.getExe nixbits.zsh-history-sync}
+              zsystem flock -u $fd
+            else
+              echo "...history sync skipped, lock busy"
+            fi
           }
           autoload -Uz add-zsh-hook
           add-zsh-hook zshexit __sync_history

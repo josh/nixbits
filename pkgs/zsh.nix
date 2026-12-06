@@ -11,6 +11,9 @@ zsh.overrideAttrs (previousAttrs: {
     tests.${if stdenv.hostPlatform.isDarwin then "combining-chars" else null} =
       callPackage ../modules/wrappers/zsh/tests/combining-chars.nix
         { };
+    tests.${if stdenv.hostPlatform.isDarwin then "icloud-history" else null} =
+      callPackage ../modules/wrappers/zsh/tests/icloud-history.nix
+        { };
     tests.completion = callPackage ../modules/wrappers/zsh/tests/completion.nix { };
     tests.${if stdenv.hostPlatform.isDarwin then "prefer-system-log" else null} =
       callPackage ../modules/wrappers/zsh/tests/prefer-system-log.nix
