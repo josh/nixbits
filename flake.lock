@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796137493,
-        "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
+        "lastModified": 1796515603,
+        "narHash": "sha256-rRhyS2CChFzN92stuexJ88aUs2oYT/7KVMqiwCQHZqM=",
         "owner": "nix-community",
         "repo": "nix-wrapper-modules",
-        "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
+        "rev": "acb68df0aab906f1200454e76e7ee0d2447d071a",
         "type": "github"
       },
       "original": {
