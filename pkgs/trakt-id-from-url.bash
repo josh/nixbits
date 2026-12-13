@@ -1,9 +1,14 @@
 usage() {
 	echo "usage: trakt-id-from-url [--client-id TRAKT_CLIENT_ID] <URL>" >&2
+	echo "" >&2
+	echo "Set TRAKT_API_URL to send requests through a proxy that adds the" >&2
+	echo "trakt-api-key header itself; the client ID is then optional." >&2
 }
 
 url=""
 TRAKT_CLIENT_ID="${TRAKT_CLIENT_ID:-}"
+TRAKT_API_URL="${TRAKT_API_URL:-https://api.trakt.tv}"
+TRAKT_API_URL="${TRAKT_API_URL%/}"
 
 while [[ $# -gt 0 ]]; do
 	case "$1" in
@@ -33,17 +38,23 @@ while [[ $# -gt 0 ]]; do
 	esac
 done
 
-if [[ -z $TRAKT_CLIENT_ID ]]; then
+if [[ -z $TRAKT_CLIENT_ID && $TRAKT_API_URL == "https://api.trakt.tv" ]]; then
 	echo "error: missing TRAKT_CLIENT_ID" >&2
 	exit 1
 fi
 
+headers=(
+	--header "Content-Type: application/json"
+	--header "trakt-api-version: 2"
+)
+if [[ -n $TRAKT_CLIENT_ID ]]; then
+	headers+=(--header "trakt-api-key: ${TRAKT_CLIENT_ID}")
+fi
+
 trakt_id() {
 	curl --silent --show-error --fail \
-		--url "https://api.trakt.tv${1}" \
-		--header "Content-Type: application/json" \
-		--header "trakt-api-version: 2" \
-		--header "trakt-api-key: ${TRAKT_CLIENT_ID}" | jq --raw-output '.ids.trakt'
+		--url "${TRAKT_API_URL}${1}" \
+		"${headers[@]}" | jq --raw-output '.ids.trakt'
 }
 
 if [[ $url =~ https://trakt\.tv/shows/([^/]+)/seasons/([^/]+)/episodes/([^/]+) ]]; then
