@@ -23,7 +23,7 @@ let
     else
       age-plugin-se;
 
-  age' = if tpmSupport && !age-plugin-tpm.meta.available then nur.repos.josh.age_1_3 else age;
+  age-plugin-tpm' = nixbits.age-plugin-tpm.override { inherit age age-plugin-tpm; };
 
   features =
     (lib.lists.optional seSupport "se")
@@ -44,10 +44,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   paths = [
     sops
-    age'
+    age
   ]
   ++ (lib.lists.optional seSupport age-plugin-se')
-  ++ (lib.lists.optional tpmSupport nixbits.age-plugin-tpm)
+  ++ (lib.lists.optional tpmSupport age-plugin-tpm')
   ++ (lib.lists.optional yubikeySupport age-plugin-yubikey);
 
   buildCommand = ''

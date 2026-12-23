@@ -21,7 +21,7 @@ let
     else
       age-plugin-se;
 
-  age' = if tpmSupport && !age-plugin-tpm.meta.available then nur.repos.josh.age_1_3 else age;
+  age-plugin-tpm' = nixbits.age-plugin-tpm.override { inherit age age-plugin-tpm; };
 
   features =
     (lib.lists.optional seSupport "se")
@@ -31,7 +31,7 @@ in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = if features == [ ] then "age" else "age-with-${builtins.concatStringsSep "-" features}";
 
-  inherit (age') version;
+  inherit (age) version;
 
   __structuredAttrs = true;
 
@@ -40,10 +40,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ];
 
   paths = [
-    age'
+    age
   ]
   ++ (lib.lists.optional seSupport age-plugin-se')
-  ++ (lib.lists.optional tpmSupport nixbits.age-plugin-tpm)
+  ++ (lib.lists.optional tpmSupport age-plugin-tpm')
   ++ (lib.lists.optional yubikeySupport age-plugin-yubikey);
 
   buildCommand = ''
@@ -56,7 +56,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     substitute ${./age-wrapper.bash} $out/bin/age \
       --replace-fail "@shebang@" "!$shell" \
       --replace-fail "@out@" "$out" \
-      --replace-fail "@age@" "${age'}"
+      --replace-fail "@age@" "${age}"
     chmod +x $out/bin/age
   '';
 
@@ -118,7 +118,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     });
 
   meta = {
-    inherit (age'.meta)
+    inherit (age.meta)
       description
       homepage
       changelog
