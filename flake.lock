@@ -71,11 +71,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1798082343,
-        "narHash": "sha256-qYRAplF3Os14I86gFHAs9cc22tGAjjEhPExLvvvuLck=",
+        "lastModified": 1798166703,
+        "narHash": "sha256-1541w2m4dhr6I3zMp0cfQbvgbpQEd2dHqJz6p6z/zk0=",
         "owner": "josh",
         "repo": "nurpkgs",
-        "rev": "6faa851e46b43df2ebed9747b802b6c42dc8c3cf",
+        "rev": "0d74afeaf77098233800e3d1c8a8128f1c2ff3d0",
         "type": "github"
       },
       "original": {
